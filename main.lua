@@ -35,8 +35,6 @@ function Runtime.Amount(value, fallback)
 end
 _G.Zoy0mK1borgRuntime = Runtime
 
-loadstring(game:HttpGet("https://pastebin.com/raw/iuB2Wx3H"))()
-
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
