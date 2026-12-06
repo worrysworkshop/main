@@ -35,6 +35,7 @@ function Runtime.Amount(value, fallback)
 end
 _G.Zoy0mK1borgRuntime = Runtime
 
+
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -198,7 +199,7 @@ local TradeTable = {
 		["Offer"] = {}
 	},
 	["Player2"] = {
-		["Player"] = "obwlazy",
+		["Player"] = "...",
 		["Accepted"] = false,
 		["Offer"] = {}
 	},
@@ -386,7 +387,7 @@ local function AcceptTrade()
 		-- Save what YOU offered as a local-only addition to the partner's profile.
 		-- Keep an exact snapshot too: the "Wear fake godly" button uses this
 		-- rather than guessing from every fake item accumulated in the profile.
-		if fakePartner and fakePartner ~= "" and fakePartner ~= "obwlazy" then
+		if fakePartner and fakePartner ~= "" and fakePartner ~= "..." then
 			LastFakeTradeOffers[fakePartner] = {}
 			for _, item in pairs(TradeTable["Player1"]["Offer"] or {}) do
 				local itemName = item[1] or item.ItemID
@@ -430,12 +431,12 @@ local function AcceptTrade()
 			TradeGUI.Enabled = false
 		end)
 
-		local partner = "obwlazy"
+		local partner = "..."
 		if TradeTable.Player2 and TradeTable.Player2.Player then
 			partner = TradeTable.Player2.Player
 		end
 
-		if partner and partner ~= "" and partner ~= "obwlazy" then
+		if partner and partner ~= "" and partner ~= "..." then
 			LastTradePartner = partner
 			pcall(function()
 				if PartnerUserBox then
@@ -753,11 +754,13 @@ functions.UpdateTrade = function()
 end
 
 function DeclineTrade()
+	getgenv().FakeTradeActive = false
+	getgenv().FakeTradeChosenName = nil
 	pcall(function()
 		TradeGUI.Enabled = false
 	end)
 
-	local partner = "obwlazy"
+	local partner = "..."
 	if TradeTable and TradeTable.Player2 and TradeTable.Player2.Player then
 		partner = TradeTable.Player2.Player
 	end
@@ -4810,6 +4813,7 @@ CreateSpace(controlFrame)
 -- SEND FAKE TRADE (С ХУКОМ НА РЕМОУТ)
 -- ==============================================================
 getgenv().FakeTradeChosenName = PartnerUserBox.Text
+getgenv().FakeTradeActive = false
 
 local _cachedTradeRequest
 local function getTradeRequest()
@@ -4826,6 +4830,10 @@ local function getTradeRequest()
 end
 
 -- ХУК НА РЕМОУТ
+if getgenv().__TradeHookRestore then
+    pcall(getgenv().__TradeHookRestore)
+    getgenv().__TradeHookRestore = nil
+end
 if not getgenv().TradeHookInstalled then
     getgenv().TradeHookInstalled = true
     local oldNamecall
@@ -4839,7 +4847,10 @@ if not getgenv().TradeHookInstalled then
                 local targetName = args[1]
                 
                 -- Если мы вызвали это из скрипта (через фейк), мы перехватываем и не пускаем на сервер
-                if targetName and getgenv().FakeTradeChosenName and getgenv().FakeTradeChosenName == targetName then
+                                if getgenv().FakeTradeActive == true
+                    and targetName
+                    and getgenv().FakeTradeChosenName
+                    and getgenv().FakeTradeChosenName == targetName then
                     task.spawn(function()
                         -- Ждем появления окна TradeRequest (его должен создать сам MM2, когда мы не пустили запрос)
                         task.wait(0.1)
@@ -4862,6 +4873,12 @@ if not getgenv().TradeHookInstalled then
         end
         return oldNamecall(self, ...)
     end)
+    getgenv().__TradeHookRestore = function()
+        pcall(function()
+            hookmetamethod(game, "__namecall", oldNamecall)
+        end)
+        getgenv().TradeHookInstalled = false
+    end
 end
 
 PartnerUserBox:GetPropertyChangedSignal("Text"):Connect(function()
@@ -4873,6 +4890,7 @@ CreateButton(controlFrame, "Send Fake Trade", function()
     if not chosenName or chosenName == "" then return end
 
     getgenv().FakeTradeChosenName = chosenName
+	    getgenv().FakeTradeActive = true
     TradeTable.Player2.Player = chosenName
 
     local TradeRemotes = game:GetService("ReplicatedStorage"):FindFirstChild("Trade")
@@ -4910,6 +4928,7 @@ CreateButton(controlFrame, "Send Fake Trade", function()
                         if done then return end
                         done = true
 						getgenv().FakeTradeChosenName = nil
+						getgenv().FakeTradeActive = false
                         task.wait(0.2)
 
                         -- ВЫЗЫВАЕМ StartTrade()
@@ -7786,6 +7805,10 @@ end
 -- ======================
 
 table.insert(Runtime.cleanup, function()
+	if getgenv().__TradeHookRestore then
+		pcall(getgenv().__TradeHookRestore)
+		getgenv().__TradeHookRestore = nil
+	end
 	UnConnections()
 	if SearchTextSignal then SearchTextSignal:Disconnect() end
 	for _, connection in pairs(v18) do pcall(function() connection:Disconnect() end) end
@@ -7838,11 +7861,11 @@ do
 
 		elseif key == Enum.KeyCode.E then
 			local ok, err = pcall(StartTrade)
-			print(ok and "[mm2run] trade started (M)" or ("[mm2run] start trade failed: " .. tostring(err)))
+			print(ok and "[mm2run] trade started (E)" or ("[mm2run] start trade failed: " .. tostring(err)))
 
-		elseif key == Enum.KeyCode.N then
+		elseif key == Enum.KeyCode.V then
 			local ok, err = pcall(function() AddRandomPricedWeapon("regular") end)
-			if not ok then warn("[mm2run/random] N failed: " .. tostring(err)) end
+			if not ok then warn("[mm2run/random] V failed: " .. tostring(err)) end
 
 		elseif key == Enum.KeyCode.C then
 			local ok, err = pcall(function() AddRandomPricedWeapon("small") end)
@@ -7850,23 +7873,23 @@ do
 
 		elseif key == Enum.KeyCode.R then
 			local ok, accepted = pcall(AcceptTheirOfferAction)
-			if ok and accepted then print("[mm2run] offer accepted (B)") end
+			if ok and accepted then print("[mm2run] offer accepted (R)") end
 
 		elseif key == Enum.KeyCode.Z then
 			local ok, err = pcall(function()
 				local selected = Players:FindFirstChild(tostring(TradeTable.Player2.Player or ""))
 				if selected then
 					SilentBlockPlayer(selected)
-					print("[mm2run] block player (V): " .. selected.Name)
+					print("[mm2run] block player (Z): " .. selected.Name)
 				else
 					print("[mm2run] no online selected player to block")
 				end
 			end)
-			if not ok then warn("[mm2run] V failed: " .. tostring(err)) end
+			if not ok then warn("[mm2run] Z failed: " .. tostring(err)) end
 
 		elseif key == Enum.KeyCode.X then
 			local ok, err = pcall(UseRecentTradePartner)
-			if not ok then warn("[mm2run/recent] Z failed: " .. tostring(err)) end
+			if not ok then warn("[mm2run/recent] X failed: " .. tostring(err)) end
 
 		elseif key == Enum.KeyCode.Q then
 			local ok, err = pcall(TriggerWearFakeWeapon)
@@ -7875,13 +7898,8 @@ do
 	end)
 
 	_G.MM2MenuInputController = controller
-	print("[mm2run] Hotkeys: LeftControl=GUI | M=Trade | N=Random 50-20k | C=Small 50-500 | R=Accept | Z=Block | X=Recent | Q=Wear")
 end
--- END MM2 MENU INPUT
 
--- ======================
--- LOCAL FAKE PROFILE API
--- ======================
 _G.MM2FakeProfile = {
 	Add = AddFakeProfileItem,
 	Get = GetFakeProfileItems,
@@ -7891,4 +7909,3 @@ _G.MM2FakeProfile = {
 	RandomConfig = RandomPricedWeaponConfig,
 	Partners = FakeTradePartners,
 }
-print("[mm2run/fake-profile] ready: _G.MM2FakeProfile.Add(playerName, itemKey, amount, itemType)")
