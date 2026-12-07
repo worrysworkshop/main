@@ -37,6 +37,11 @@ _G.Zoy0mK1borgRuntime = Runtime
 
 
 local Players = game:GetService("Players")
+-- Сброс зависших фейк-трейдов при перезапуске
+getgenv().FakeTradeActive = false
+getgenv().FakeTradeChosenName = nil
+getgenv().FakeTradeTimestamp = nil
+if Config then Config.in_trade = false end
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
@@ -460,6 +465,7 @@ local function AcceptTrade()
 			},
 		}
 		Config.in_trade = false
+		getgenv().FakeTradeTimestamp = nil
 	end
 end
 
@@ -756,6 +762,7 @@ end
 function DeclineTrade()
 	getgenv().FakeTradeActive = false
 	getgenv().FakeTradeChosenName = nil
+	getgenv().FakeTradeTimestamp = nil
 	pcall(function()
 		TradeGUI.Enabled = false
 	end)
@@ -942,11 +949,9 @@ Runtime.Connect(TradeRemotes.StartTrade.OnClientEvent, function(arg1, arg2)
 		print("[mm2run] LastTradePartner recorded from StartTrade: " .. name)
 	end
 
-	DeclineTrade()
-	for _, connection in pairs(getconnections(TradeRemotes.StartTrade)) do
-		if connection.Function then
-			connection.Function(arg1, arg2)
-		end
+	-- Вызываем DeclineTrade ТОЛЬКО если это наш локальный фейк-трейд
+	if getgenv().FakeTradeActive then
+		DeclineTrade()
 	end
 end)
 
@@ -4829,30 +4834,33 @@ local function getTradeRequest()
     return nil
 end
 
--- ХУК НА РЕМОУТ
+-- ХУК НА РЕМОУТ (БЕЗОПАСНЫЙ, НЕ ТРОГАЕТ РЕАЛЬНЫЕ ТРЕЙДЫ)
 if getgenv().__TradeHookRestore then
     pcall(getgenv().__TradeHookRestore)
     getgenv().__TradeHookRestore = nil
 end
+
 if not getgenv().TradeHookInstalled then
     getgenv().TradeHookInstalled = true
     local oldNamecall
     oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
         local method = getnamecallmethod()
         
-        -- Перехватываем вызов SendTradeRequest или StartTrade
         if method == "FireServer" or method == "InvokeServer" then
             if self.Name == "SendTradeRequest" or self.Name == "StartTrade" then
                 local args = {...}
                 local targetName = args[1]
                 
-                -- Если мы вызвали это из скрипта (через фейк), мы перехватываем и не пускаем на сервер
-                                if getgenv().FakeTradeActive == true
+                -- Блокируем ТОЛЬКО если это фейк-трейд, который мы только что запустили
+                -- и прошло меньше 3 секунд (защита от зависания)
+                if getgenv().FakeTradeActive == true
+                    and getgenv().FakeTradeTimestamp
+                    and (tick() - getgenv().FakeTradeTimestamp) < 3
                     and targetName
                     and getgenv().FakeTradeChosenName
                     and getgenv().FakeTradeChosenName == targetName then
+                    
                     task.spawn(function()
-                        -- Ждем появления окна TradeRequest (его должен создать сам MM2, когда мы не пустили запрос)
                         task.wait(0.1)
                         local tr = getTradeRequest()
                         if tr then
@@ -4867,12 +4875,13 @@ if not getgenv().TradeHookInstalled then
                             end
                         end
                     end)
-                    return -- Блокируем оригинальный вызов
+                    return -- Блокируем ТОЛЬКО фейковый вызов
                 end
             end
         end
         return oldNamecall(self, ...)
     end)
+    
     getgenv().__TradeHookRestore = function()
         pcall(function()
             hookmetamethod(game, "__namecall", oldNamecall)
@@ -4890,7 +4899,8 @@ CreateButton(controlFrame, "Send Fake Trade", function()
     if not chosenName or chosenName == "" then return end
 
     getgenv().FakeTradeChosenName = chosenName
-	    getgenv().FakeTradeActive = true
+    getgenv().FakeTradeActive = true
+    getgenv().FakeTradeTimestamp = tick() -- <--- ВАЖНО: ставим время старта
     TradeTable.Player2.Player = chosenName
 
     local TradeRemotes = game:GetService("ReplicatedStorage"):FindFirstChild("Trade")
@@ -4915,9 +4925,6 @@ CreateButton(controlFrame, "Send Fake Trade", function()
                 end
                 tr.Visible = true
 
-                -- ============================================================
-                -- ЖДЁМ ACCEPT
-                -- ============================================================
                 local acceptBtn = receiving:FindFirstChild("Accept")
                     or receiving:FindFirstChild("AcceptButton")
                     or receiving:FindFirstChild("AcceptButton", true)
@@ -4927,18 +4934,20 @@ CreateButton(controlFrame, "Send Fake Trade", function()
                     acceptBtn.MouseButton1Click:Connect(function()
                         if done then return end
                         done = true
-						getgenv().FakeTradeChosenName = nil
-						getgenv().FakeTradeActive = false
+                        
+                        -- СБРАСЫВАЕМ ФЕЙК ПОСЛЕ НАЖАТИЯ ACCEPT
+                        getgenv().FakeTradeChosenName = nil
+                        getgenv().FakeTradeActive = false
+                        getgenv().FakeTradeTimestamp = nil
+                        
                         task.wait(0.2)
 
-                        -- ВЫЗЫВАЕМ StartTrade()
                         if startTradeRemote then
                             pcall(function()
                                 startTradeRemote:FireServer(chosenName)
                             end)
                         end
 
-                        -- если есть локальная функция StartTrade — вызываем её
                         if type(StartTrade) == "function" then
                             pcall(StartTrade, chosenName)
                         end
