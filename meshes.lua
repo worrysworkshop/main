@@ -623,24 +623,25 @@ local MESHES_OLD =
 },
     },
     ["Darkshot"] = {
-        Complete = false,
+        Complete = true, -- можно оставить false или поставить true, если модель проверена
         Display = {
     {
-    Class = "Part",
+    Class = "MeshPart",
     Name = "GunDisplay",
     Path = "(root)",
     Props = {
     CanCollide = false,
     Color = Color3.fromRGB(17, 17, 17),
     Material = Enum.Material.Plastic,
+    MeshId = "rbxassetid://15027451531",
     Reflectance = 0,
-    Shape = Enum.PartType.Block,
-    Size = Vector3.new(0.4, 0.8, 2),
+    Size = Vector3.new(0.4, 0.8, 2), -- размер можно оставить старый, если он подходит
+    TextureID = "rbxassetid://15027451643",
     Transparency = 0,
 },
 },
 },
-        MeshCount = 0,
+        MeshCount = 1,
         Meta = {
     Event = "Halloween",
     Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080280688",
