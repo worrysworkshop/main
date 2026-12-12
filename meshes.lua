@@ -635,7 +635,7 @@ local MESHES_OLD =
     Material = Enum.Material.Plastic,
     MeshId = "rbxassetid://15027451531",
     Reflectance = 0,
-    Size = Vector3.new(0.4, 0.8, 2), -- размер можно оставить старый, если он подходит
+    Size = Vector3.new(0.4, 1, 2), -- размер можно оставить старый, если он подходит
     TextureID = "rbxassetid://15027451643",
     Transparency = 0,
 },
@@ -34026,7 +34026,7 @@ local MESHES_FULL =
             MeshId = "rbxassetid://15027451531",
             Reflectance = 0,
             RelCF = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1),
-            Size = Vector3.new(0.4, 0.8, 2),
+            Size = Vector3.new(0.4, 1, 2),
             TextureID = "rbxassetid://15027451643",
             Transparency = 0,
         },
