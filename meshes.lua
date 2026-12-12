@@ -33987,56 +33987,59 @@ local MESHES_FULL =
 },
 },
     },
-    ["Darkshot"] = {
-        Complete = false,
-        Meta = {
-    Event = "Halloween",
-    Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080280688",
-    ItemID = 15080280688,
-    ItemName = "Darkshot",
-    ItemType = "Gun",
-    Rarity = "Godly",
-    Year = "2023",
-},
-        Model = {
-    Children = {
-    {
-    Class = "FileMesh",
-    Id = 2,
-    Name = "Mesh",
-    Props = {},
-},
-    {
-    Class = "Attachment",
-    Id = 3,
-    Name = "CustomAttachment",
-    Props = {
-    RelCF = CFrame.new(0, -0.20001, 0.08994, 1, -0, 0, 0, 0.64276, 0.76607, 0, -0.76607, 0.64276),
-},
-},
-    {
-    Class = "RigidConstraint",
-    Id = 4,
-    Name = "RigidConstraint",
-    Props = {},
-},
-},
-    Class = "Part",
-    Id = 1,
-    Name = "GunDisplay",
-    Props = {
-    CanCollide = false,
-    CastShadow = true,
-    Color = Color3.fromRGB(17, 17, 17),
-    Material = Enum.Material.Plastic,
-    Reflectance = 0,
-    RelCF = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1),
-    Shape = Enum.PartType.Block,
-    Size = Vector3.new(0.4, 0.8, 2),
-    Transparency = 0,
-},
-},
+["Darkshot"] = {
+    Complete = true, -- теперь меш есть
+    Meta = {
+        Event = "Halloween",
+        Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080280688",
+        ItemID = 15080280688,
+        ItemName = "Darkshot",
+        ItemType = "Gun",
+        Rarity = "Godly",
+        Year = "2023",
     },
+    Model = {
+        Children = {
+            {
+                Class = "FileMesh",
+                Id = 2,
+                Name = "Mesh",
+                Props = {
+                    MeshId = "rbxassetid://15027451531",
+                    TextureId = "rbxassetid://15027451643",
+                },
+            },
+            {
+                Class = "Attachment",
+                Id = 3,
+                Name = "CustomAttachment",
+                Props = {
+                    RelCF = CFrame.new(0, -0.20001, 0.08994, 1, -0, 0, 0, 0.64276, 0.76607, 0, -0.76607, 0.64276),
+                },
+            },
+            {
+                Class = "RigidConstraint",
+                Id = 4,
+                Name = "RigidConstraint",
+                Props = {},
+            },
+        },
+        Class = "Part",
+        Id = 1,
+        Name = "GunDisplay",
+        Props = {
+            CanCollide = false,
+            CastShadow = true,
+            Color = Color3.fromRGB(17, 17, 17),
+            Material = Enum.Material.Plastic,
+            Reflectance = 0,
+            RelCF = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1),
+            Shape = Enum.PartType.Block,
+            Size = Vector3.new(0.4, 0.8, 2),
+            Transparency = 0,
+        },
+    },
+},
     ["ElderwoodGun"] = {
         Complete = true,
         Meta = {
