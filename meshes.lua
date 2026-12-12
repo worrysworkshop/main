@@ -33988,7 +33988,7 @@ local MESHES_FULL =
 },
     },
 ["Darkshot"] = {
-    Complete = true, -- теперь меш есть
+    Complete = true,
     Meta = {
         Event = "Halloween",
         Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080280688",
@@ -34001,17 +34001,8 @@ local MESHES_FULL =
     Model = {
         Children = {
             {
-                Class = "FileMesh",
-                Id = 2,
-                Name = "Mesh",
-                Props = {
-                    MeshId = "rbxassetid://15027451531",
-                    TextureId = "rbxassetid://15027451643",
-                },
-            },
-            {
                 Class = "Attachment",
-                Id = 3,
+                Id = 2,
                 Name = "CustomAttachment",
                 Props = {
                     RelCF = CFrame.new(0, -0.20001, 0.08994, 1, -0, 0, 0, 0.64276, 0.76607, 0, -0.76607, 0.64276),
@@ -34019,12 +34010,12 @@ local MESHES_FULL =
             },
             {
                 Class = "RigidConstraint",
-                Id = 4,
+                Id = 3,
                 Name = "RigidConstraint",
                 Props = {},
             },
         },
-        Class = "Part",
+        Class = "MeshPart",
         Id = 1,
         Name = "GunDisplay",
         Props = {
@@ -34032,10 +34023,11 @@ local MESHES_FULL =
             CastShadow = true,
             Color = Color3.fromRGB(17, 17, 17),
             Material = Enum.Material.Plastic,
+            MeshId = "rbxassetid://15027451531",
             Reflectance = 0,
             RelCF = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1),
-            Shape = Enum.PartType.Block,
             Size = Vector3.new(0.4, 0.8, 2),
+            TextureID = "rbxassetid://15027451643",
             Transparency = 0,
         },
     },
