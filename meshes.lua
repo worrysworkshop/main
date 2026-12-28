@@ -42008,56 +42008,63 @@ local MESHES_FULL =
 },
 },
     },
-    ["Phantom2022"] = {
-        Complete = false,
-        Meta = {
-    Event = "Halloween",
-    Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037",
-    ItemID = 11229732037,
-    ItemName = "Phantom",
-    ItemType = "Knife",
-    Rarity = "Godly",
-    Year = "2022",
-},
-        Model = {
-    Children = {
-    {
-    Class = "FileMesh",
-    Id = 2,
-    Name = "Mesh",
-    Props = {},
-},
-    {
-    Class = "RigidConstraint",
-    Id = 3,
-    Name = "RigidConstraint",
-    Props = {},
-},
-    {
-    Class = "Attachment",
-    Id = 4,
-    Name = "Attachment",
-    Props = {
-    RelCF = CFrame.new(0, 0, 0, 1, -0, 0, -0, 1, -0, 0, -0, 1),
-},
-},
-},
-    Class = "Part",
-    Id = 1,
-    Name = "KnifeDisplay",
-    Props = {
-    CanCollide = false,
-    CastShadow = true,
-    Color = Color3.fromRGB(17, 17, 17),
-    Material = Enum.Material.Plastic,
-    Reflectance = 0,
-    RelCF = CFrame.new(0, 0, 0, 1, -0, 0, -0, 1, -0, 0, -0, 1),
-    Shape = Enum.PartType.Block,
-    Size = Vector3.new(0.37, 3, 0.8),
-    Transparency = 0,
-},
-},
+["Phantom2022"] = {
+    Complete = false,
+    Meta = {
+        Event = "Halloween",
+        Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037",
+        ItemID = 11229732037,
+        ItemName = "Phantom",
+        ItemType = "Knife",
+        Rarity = "Godly",
+        Year = "2022",
     },
+    Model = {
+        Children = {
+            {
+                Class = "SpecialMesh",
+                Id = 2,
+                Name = "Mesh",
+                Props = {
+                    MeshId = "rbxassetid://121944778",
+                    MeshType = Enum.MeshType.FileMesh,
+                    Offset = Vector3.new(0, 0, 0),
+                    Scale = Vector3.new(0.07, 0.07, 0.07),
+                    TextureId = "rbxassetid://1132701173",
+                    VertexColor = Vector3.new(1, 1, 1),
+                },
+            },
+            {
+                Class = "RigidConstraint",
+                Id = 3,
+                Name = "RigidConstraint",
+                Props = {},
+            },
+            {
+                Class = "Attachment",
+                Id = 4,
+                Name = "Attachment",
+                Props = {
+                    RelCF = CFrame.new(0, 0, 0, 1, -0, 0, -0, 1, -0, 0, -0, 1),
+                },
+            },
+        },
+        Class = "Part",
+        Id = 1,
+        Name = "KnifeDisplay",
+        Props = {
+            CanCollide = false,
+            CastShadow = true,
+            Color = Color3.fromRGB(17, 17, 17),
+            Material = Enum.Material.Plastic,
+            Reflectance = 0,
+            RelCF = CFrame.new(0, 0, 0, 1, -0, 0, -0, 1, -0, 0, -0, 1),
+            Shape = Enum.PartType.Block,
+            Size = Vector3.new(0.37, 3, 0.8),
+            Transparency = 0,
+        },
+    },
+},
     ["Pixel"] = {
         Complete = true,
         Meta = {
