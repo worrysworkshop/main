@@ -29622,7 +29622,7 @@ local MESHES_OLD =
     Class = "SpecialMesh",
     Name = "Mesh",
     Props = {
-    MeshId = "http://www.roblox.com/asset/?id=121944778  ",
+    MeshId = "http://www.roblox.com/asset/?id=121944778",
     MeshType = Enum.MeshType.FileMesh,
     Offset = Vector3.new(0, 0, 0),
     Scale = Vector3.new(1, 1, 1),
