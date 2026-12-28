@@ -15176,35 +15176,47 @@ local MESHES_OLD =
     Year = "2020",
 },
     },
-    ["Phantom2022"] = {
-        Complete = false,
-        Display = {
-    {
-    Class = "Part",
-    Name = "KnifeDisplay",
-    Path = "(root)",
-    Props = {
-    CanCollide = false,
-    Color = Color3.fromRGB(17, 17, 17),
-    Material = Enum.Material.Plastic,
-    Reflectance = 0,
-    Shape = Enum.PartType.Block,
-    Size = Vector3.new(0.37, 3, 0.8),
-    Transparency = 0,
-},
-},
-},
-        MeshCount = 0,
-        Meta = {
-    Event = "Halloween",
-    Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037",
-    ItemID = 11229732037,
-    ItemName = "Phantom",
-    ItemType = "Knife",
-    Rarity = "Godly",
-    Year = "2022",
-},
+["Phantom2022"] = {
+    Complete = true,
+    Display = {
+        {
+            Class = "Part",
+            Name = "KnifeDisplay",
+            Path = "(root)",
+            Props = {
+                CanCollide = false,
+                Color = Color3.fromRGB(17, 17, 17),
+                Material = Enum.Material.Plastic,
+                Reflectance = 0,
+                Shape = Enum.PartType.Block,
+                Size = Vector3.new(0.37, 3, 0.8),
+                Transparency = 0,
+            },
+        },
+        {
+            Class = "SpecialMesh",
+            Name = "Mesh",
+            Props = {
+                MeshId = "rbxassetid://121944778",
+                MeshType = Enum.MeshType.FileMesh,
+                Offset = Vector3.new(0, 0, 0),
+                Scale = Vector3.new(0.07, 0.07, 0.07),
+                TextureId = "rbxassetid://1132701173",
+                VertexColor = Vector3.new(1, 1, 1),
+            },
+        },
     },
+    MeshCount = 1,
+    Meta = {
+        Event = "Halloween",
+        Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037",
+        ItemID = 11229732037,
+        ItemName = "Phantom",
+        ItemType = "Knife",
+        Rarity = "Godly",
+        Year = "2022",
+    },
+},
     ["Pixel"] = {
         Complete = true,
         Display = {
