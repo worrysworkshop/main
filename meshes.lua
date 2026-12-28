@@ -42009,7 +42009,7 @@ local MESHES_FULL =
 },
     },
 ["Phantom2022"] = {
-    Complete = false,
+    Complete = true,
     Meta = {
         Event = "Halloween",
         Image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037",
